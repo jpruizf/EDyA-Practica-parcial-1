@@ -1,0 +1,44 @@
+from clase_fila import Fila
+import random
+'''
+Justificacion inciso (a):
+Para la solucion de este problema voy a usar una cola en su representacion
+encadenada por que es un algoritmo versatil para este tipo de simulaciones,
+estoy usando su representacion encadenada por que es mas flexible el almacenamiento
+de los datos
+'''
+class Simulacion1:
+    __fila:Fila
+    __max_simulacion:int
+    __atencion:int
+    __frec_llegada:int
+    __empleado:int
+
+    def __init__(self, emp = 0):
+        self.__fila = Fila()
+        self.__max_simulacion = 300 #5hs de simulacion
+        self.__atencion = 15
+        self.__frec_llegada = 10
+        self.__empleado = emp #0 si el empleado esta libre | 1 si esta ocupado
+
+    def set_empleado(self,estado):
+        self.__empleado = estado
+
+    def activarSimulacion(self):
+        reloj = 0
+        cont = 0
+        acum = 0
+        while reloj < self.__max_simulacion:
+            if self.__fila.vacio():
+                if random.random() <= 1/self.__frec_llegada:
+                    self.__fila.insertar(reloj)
+                    self.setEmpleado(1)
+            else:
+                if self.__empleado == 1 and reloj <= self.__atencion:
+                    cliente = self.__fila.suprimir()
+                    cont += 1
+                    acum += reloj - cliente
+                    self.setEmpleado(0)
+            reloj += 1
+        print(f'total de tiempo maximo en la cola de espera de solicitantes sin atender->{acum}')
+                
